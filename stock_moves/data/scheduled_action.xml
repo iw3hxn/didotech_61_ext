@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+
+        <record id="ir_cron_stock_views_action" model="ir.cron">
+            <field name="name">Refreshes Materialized View: 'latest_movements'"</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall"    eval="False"/>
+            <field name="model"    eval="'stock.move'"/>
+            <field name="function" eval="'Refresh'"/>
+            <field name="args"     eval=""/>
+            <field name="active"   eval="True" />
+        </record>
+
+        <record id="ir_cron_intial_stock_views_action" model="ir.cron">
+            <field name="name">Refreshes Materialized View: 'initial_movements'"</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall"    eval="False"/>
+            <field name="model"    eval="'stock.move'"/>
+            <field name="function" eval="'InitialRefresh'"/>
+            <field name="args"     eval=""/>
+            <field name="active"   eval="False" />
+        </record>
+
+        <record id="ir_cron_stock_main_parameters_action" model="ir.cron">
+            <field name="name">Evaluates Stock Main Parameters: "</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall"    eval="False"/>
+            <field name="model"    eval="'stock.move'"/>
+            <field name="function" eval="'StockMainParameters'"/>
+            <field name="args"     eval=""/>
+            <field name="active"   eval="False" />
+        </record>
+
+    </data>
+</openerp>
