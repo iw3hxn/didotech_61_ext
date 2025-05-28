@@ -138,7 +138,7 @@ class Attachment(orm.Model):
                 line.remove(elem)
 
             for altri_dati in line.findall('AltriDatiGestionali'):
-                if altri_dati:
+                if altri_dati is not None:
                     elem = altri_dati.find('RiferimentoTesto')
                     if elem is not None and not elem.text:
                         altri_dati.remove(elem)
