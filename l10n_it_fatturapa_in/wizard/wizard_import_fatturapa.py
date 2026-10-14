@@ -956,7 +956,17 @@ class WizardImportFatturapa(orm.TransientModel):
                             )
                     else:
                         bankid = bankids[0]
-                if dline.IBAN:
+                if dline.IBAN and not PartnerBankModel.is_iban_valid(
+                        cr, uid, dline.IBAN.strip(), context=context):
+                    # base_iban would refuse the bank account and the
+                    # ValidateError would abort the whole import/link
+                    if context.get('inconsistencies'):
+                        context['inconsistencies'] += '\n'
+                    context['inconsistencies'] += (
+                        _('IBAN "%s" in XML is not valid: '
+                          'bank account not created') % dline.IBAN.strip()
+                    )
+                elif dline.IBAN:
                     SearchDom = [
                         ('state', '=', 'iban'),
                         (
@@ -1999,7 +2009,8 @@ class WizardImportFatturapa(orm.TransientModel):
 
                 invoice.write(new_values)
 
-                self.write_additional_invoice_info(cr, uid, FatturaBody, context['invoice_id'], invoice.partner_id.id, context)
+                # ctx: its inconsistencies are written on the invoice below
+                self.write_additional_invoice_info(cr, uid, FatturaBody, context['invoice_id'], invoice.partner_id.id, ctx)
                 new_invoices = [context['invoice_id']]
             else:
                 cedentePrestatore = fatt.FatturaElettronicaHeader.CedentePrestatore

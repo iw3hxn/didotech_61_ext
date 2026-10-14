@@ -327,3 +327,57 @@ class TestFatturaPAXMLValidation(test_common.SingleTransactionCase):
             ' but it does not exist in your system\n'
             'XML contains tax with percentage "15.55"'
             ' but it does not exist in your system')
+
+    def test_15_xml_import_invalid_iban(self):
+        # an invalid IBAN in DettaglioPagamento (BIC present) must not block
+        # the import: no bank account is created and the IBAN is reported
+        cr, uid = self.cr, self.uid
+        file_name = 'IT05979361218_009.xml'
+        attach_id = self.attach_model.create(cr, uid, {
+            'name': file_name,
+            'datas': self.getFile(file_name)[1],
+            'datas_fname': file_name,
+        })
+        ctx = {'active_ids': [attach_id]}
+        wizard_id = self.wizard_model.create(cr, uid, {}, context=ctx)
+        res = self.wizard_model.importFatturaPA(
+            cr, uid, [wizard_id], context=ctx)
+        invoice_id = res['res_id']
+        invoice = self.invoice_model.browse(cr, uid, invoice_id)
+        self.assertEqual(invoice.supplier_invoice_number, 'FT/2015/0013')
+        self.assertIn('IT28V010000324523220000120', invoice.inconsistencies)
+        bank_ids = self.registry('res.partner.bank').search(cr, uid, [
+            ('partner_id', '=', invoice.partner_id.id),
+            ('acc_number', 'ilike', 'IT28 V010 0003 2452 3220 0001 20'),
+        ])
+        self.assertFalse(bank_ids)
+        payment_method = invoice.fatturapa_payments[0].payment_methods[0]
+        self.assertEqual(
+            payment_method.payment_bank_iban, 'IT28V010000324523220000120')
+        self.assertFalse(payment_method.payment_bank)
+
+    def test_16_link_invalid_iban(self):
+        # linking the XML to an existing invoice must not fail on an invalid
+        # IBAN either, and must keep the inconsistency on the invoice
+        cr, uid = self.cr, self.uid
+        file_name = 'IT05979361218_009.xml'
+        attach_id = self.attach_model.create(cr, uid, {
+            'name': 'IT05979361218_09L.xml',
+            'datas': self.getFile(file_name)[1],
+            'datas_fname': file_name,
+        })
+        invoice_id = self.invoice_model.search(cr, uid, [
+            ('supplier_invoice_number', '=', 'FT/2015/0013'),
+        ])[0]
+        self.invoice_model.write(cr, uid, [invoice_id], {
+            'fatturapa_attachment_in_id': False,
+            'inconsistencies': False,
+        })
+        link_model = self.registry('wizard.link.to.invoice')
+        ctx = {'active_ids': [attach_id]}
+        link_id = link_model.create(
+            cr, uid, {'invoice_id': invoice_id}, context=ctx)
+        link_model.link(cr, uid, [link_id], context=ctx)
+        invoice = self.invoice_model.browse(cr, uid, invoice_id)
+        self.assertEqual(invoice.fatturapa_attachment_in_id.id, attach_id)
+        self.assertIn('IT28V010000324523220000120', invoice.inconsistencies)

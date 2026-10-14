@@ -1020,3 +1020,9 @@ msgstr "Configura una tassa di tipo Ritenuta d'acconto"
 #, python-format
 msgid "Invoices"
 msgstr "Fatture"
+
+#. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/wizard/wizard_import_fatturapa.py:966
+#, python-format
+msgid "IBAN \"%s\" in XML is not valid: bank account not created"
+msgstr "L'IBAN \"%s\" presente nell'XML non è valido: conto bancario non creato"
