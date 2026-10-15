@@ -19,5 +19,6 @@
 ##############################################################################
 
 from . import test_import_fatturapa_xml
+from . import test_payment_check
 
-checks = [test_import_fatturapa_xml]
+checks = [test_import_fatturapa_xml, test_payment_check]

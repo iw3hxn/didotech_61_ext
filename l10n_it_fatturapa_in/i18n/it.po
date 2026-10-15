@@ -1026,3 +1026,45 @@ msgstr "Fatture"
 #, python-format
 msgid "IBAN \"%s\" in XML is not valid: bank account not created"
 msgstr "L'IBAN \"%s\" presente nell'XML non è valido: conto bancario non creato"
+
+#. module: l10n_it_fatturapa_in
+#: field:account.invoice,fatturapa_payment_mismatch:0
+#: view:account.invoice:0
+#: filter:account.invoice:0
+msgid "Payment differs from e-invoice"
+msgstr "Pagamento diverso dall'XML"
+
+#. module: l10n_it_fatturapa_in
+#: field:account.invoice,fatturapa_payment_check:0
+msgid "E-invoice payment check"
+msgstr "Controllo pagamento XML"
+
+#. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/models/account.py:0
+#, python-format
+msgid "Due date in e-invoice %s, in invoice %s (%s days)"
+msgstr "Scadenza nell'XML %s, in fattura %s (%s giorni)"
+
+#. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/models/account.py:0
+#, python-format
+msgid "Payment method in e-invoice %s (%s), payment term %s (%s): the payer changes"
+msgstr "Modalità nell'XML %s (%s), termine di pagamento %s (%s): cambia chi paga"
+
+#. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/models/account.py:69
+#, python-format
+msgid "bank transfer"
+msgstr "bonifico"
+
+#. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/models/account.py:69
+#, python-format
+msgid "riba"
+msgstr "RiBa"
+
+#. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/models/account.py:69
+#, python-format
+msgid "direct debit"
+msgstr "addebito diretto"

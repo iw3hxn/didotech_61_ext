@@ -303,6 +303,9 @@
                     <page string="FatturaPA" groups="account.group_account_invoice">
                         <notebook>
                             <page string="Inconsistencies">
+                                <field name="fatturapa_payment_mismatch" invisible="1"/>
+                                <field name="fatturapa_payment_check" readonly="1" nolabel="1" colspan="4"
+                                       attrs="{'invisible': [('fatturapa_payment_mismatch','=',False)]}"/>
                                 <field name="inconsistencies" nolabel="1" colspan="4" readonly="1"/>
                             </page>
                              

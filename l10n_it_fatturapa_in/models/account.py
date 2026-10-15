@@ -18,18 +18,164 @@
 #
 ##############################################################################
 
-from openerp.osv import fields, orm
+import datetime
+
+from openerp.osv import fields, orm, osv
+from openerp.tools.translate import _
 from openerp.addons.decimal_precision import decimal_precision as dp
+
+DEFAULT_TOLERANCE_DAYS = 5
+TOLERANCE_PARAM = 'l10n_it_fatturapa_in.payment_due_tolerance_days'
+
+# Only methods that change who pays are compared; cards, cash, cheques... are not
+PAYER_CLASS = {
+    'MP05': 'bank transfer',
+    'MP12': 'riba',
+    'MP09': 'direct debit',
+    'MP10': 'direct debit',
+    'MP11': 'direct debit',
+    'MP19': 'direct debit',
+    'MP20': 'direct debit',
+    'MP21': 'direct debit',
+}
+
+
+def _to_date(value):
+    # why: date fields can come back as 'YYYY-MM-DD' or with a time part
+    return datetime.datetime.strptime(value[:10], '%Y-%m-%d').date()
+
+
+def compare_fatturapa_payment(
+        xml_rows, expected_due, term_mp_code, tolerance_days,
+        cr=None, context=None):
+    """Compare e-invoice payment rows with the invoice.
+
+    xml_rows: list of (due_date, mp_code). Returns (mismatch, lines).
+    cr and context are only here because _() looks them up in the caller
+    frame to translate.
+    """
+    lines = []
+    due_dates = [row[0] for row in xml_rows if row[0]]
+    if due_dates and expected_due:
+        xml_due = _to_date(max(due_dates))
+        inv_due = _to_date(expected_due)
+        gap = abs((xml_due - inv_due).days)
+        if gap > tolerance_days:
+            lines.append(_(
+                "Due date in e-invoice %s, in invoice %s (%s days)"
+            ) % (xml_due.strftime('%d/%m/%Y'),
+                 inv_due.strftime('%d/%m/%Y'), gap))
+    labels = {
+        'bank transfer': _('bank transfer'),
+        'riba': _('riba'),
+        'direct debit': _('direct debit'),
+    }
+    term_class = PAYER_CLASS.get(term_mp_code)
+    if term_class:
+        seen = set()
+        for row in xml_rows:
+            code = row[1]
+            if code in seen:
+                continue
+            seen.add(code)
+            xml_class = PAYER_CLASS.get(code)
+            if xml_class and xml_class != term_class:
+                lines.append(_(
+                    "Payment method in e-invoice %s (%s), "
+                    "payment term %s (%s): the payer changes"
+                ) % (code, labels[xml_class], term_mp_code,
+                     labels[term_class]))
+    return bool(lines), lines
 
 
 class account_invoice(orm.Model):
     _inherit = "account.invoice"
+
+    def _get_fatturapa_payment_check(self, cr, uid, ids, context=None):
+        """Return {invoice_id: (mismatch, text)}."""
+        context = context or {}
+        res = dict.fromkeys(ids, (False, ''))
+        if not ids:
+            return res
+        # why: skip the 14k+ invoices without XML payment rows with one query
+        cr.execute(
+            "SELECT DISTINCT d.invoice_id FROM fatturapa_payment_data d "
+            "JOIN account_invoice i ON i.id = d.invoice_id "
+            "WHERE d.invoice_id IN %s AND i.type IN ('in_invoice', 'in_refund')",
+            (tuple(ids),))
+        todo = [row[0] for row in cr.fetchall()]
+        if not todo:
+            return res
+        param_model = self.pool['ir.config_parameter']
+        try:
+            tolerance_days = int(param_model.get_param(
+                cr, uid, TOLERANCE_PARAM, str(DEFAULT_TOLERANCE_DAYS)))
+        except (TypeError, ValueError):
+            tolerance_days = DEFAULT_TOLERANCE_DAYS
+        for invoice in self.browse(cr, uid, todo, context):
+            xml_rows = [
+                (detail.payment_due_date, detail.fatturapa_pm_id.code)
+                for data in invoice.fatturapa_payments
+                for detail in data.payment_methods]
+            if not xml_rows:
+                continue
+            expected_due = invoice.date_due
+            if not expected_due and invoice.payment_term:
+                try:
+                    expected_due = self.onchange_payment_term_date_invoice(
+                        cr, uid, [invoice.id], invoice.payment_term.id,
+                        invoice.date_invoice).get('value', {}).get('date_due')
+                except (orm.except_orm, osv.except_osv):
+                    # the onchange raises on terms without lines
+                    expected_due = False
+            term_mp_code = (
+                invoice.payment_term and invoice.payment_term.fatturapa_pm_id
+                and invoice.payment_term.fatturapa_pm_id.code)
+            mismatch, lines = compare_fatturapa_payment(
+                xml_rows, expected_due, term_mp_code, tolerance_days,
+                cr=cr, context=context)
+            res[invoice.id] = (mismatch, u'\n'.join(lines))
+        return res
+
+    def _fatturapa_payment_mismatch(self, cr, uid, ids, name, arg, context=None):
+        checks = self._get_fatturapa_payment_check(cr, uid, ids, context)
+        return dict((id_, check[0]) for id_, check in checks.items())
+
+    def _fatturapa_payment_check(self, cr, uid, ids, name, arg, context=None):
+        checks = self._get_fatturapa_payment_check(cr, uid, ids, context)
+        return dict((id_, check[1]) for id_, check in checks.items())
+
+    def _get_invoices_from_payment_detail(self, cr, uid, ids, context=None):
+        # self is fatturapa.payment.detail here
+        if not ids:
+            return []
+        cr.execute(
+            "SELECT DISTINCT d.invoice_id FROM fatturapa_payment_detail pd "
+            "JOIN fatturapa_payment_data d ON d.id = pd.payment_data_id "
+            "WHERE pd.id IN %s AND d.invoice_id IS NOT NULL", (tuple(ids),))
+        return [row[0] for row in cr.fetchall()]
 
     _columns = {
         'fatturapa_attachment_in_id': fields.many2one(
             'fatturapa.attachment.in', 'FatturaPA Import File',
             ondelete='restrict'),
         'inconsistencies': fields.text('Import Inconsistencies'),
+        'fatturapa_payment_mismatch': fields.function(
+            _fatturapa_payment_mismatch, type='boolean',
+            string='Payment differs from e-invoice',
+            store={
+                'account.invoice': (
+                    lambda self, cr, uid, ids, c=None: ids,
+                    ['payment_term', 'date_invoice', 'date_due',
+                     'fatturapa_attachment_in_id'], 20),
+                'fatturapa.payment.detail': (
+                    _get_invoices_from_payment_detail,
+                    ['payment_due_date', 'fatturapa_pm_id',
+                     'payment_data_id'], 20),
+            }),
+        'fatturapa_payment_check': fields.function(
+            _fatturapa_payment_check, type='text',
+            string='E-invoice payment check'),
         
         #TODO: Fields imported
         'e_invoice_line_ids': fields.one2many(
@@ -271,3 +417,5 @@ class EInvoiceWithholdingData(orm.Model):
         'rate': fields.float('Aliquota Ritenuta'),
         'causal': fields.char('Causale Pagamento')
     }
+
+# vim:expandtab:smartindent:tabstop=4:softtabstop=4:shiftwidth=4:

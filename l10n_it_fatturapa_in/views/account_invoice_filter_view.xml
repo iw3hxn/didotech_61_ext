@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_account_invoice_filter_fatturapa_payment" model="ir.ui.view">
+            <field name="name">account.invoice.select.fatturapa.payment</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <filter name="unpaid" position="after">
+                    <separator orientation="vertical"/>
+                    <filter icon="terp-emblem-important"
+                        name="fatturapa_payment_mismatch"
+                        string="Payment differs from e-invoice"
+                        domain="[('fatturapa_payment_mismatch','=',True)]"/>
+                </filter>
+            </field>
+        </record>
+    </data>
+</openerp>

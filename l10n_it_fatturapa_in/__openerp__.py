@@ -21,7 +21,7 @@
 ##############################################################################
 {
     'name': 'Italian Localization - FatturaPA reception',
-    'version': '3.17.55.26',
+    'version': '3.17.55.27',
     'category': 'Localization/Italy',
     'summary': 'Electronic invoices reception',
     'author': 'Agile Business Group, Innoviu, '
@@ -85,7 +85,9 @@ To contribute to this module, please visit http://odoo-community.org.
         #'l10n_it_withholding_tax',
     ],
     "data": [
+        'data/config_parameter.xml',
         'views/account_view.xml',
+        'views/account_invoice_filter_view.xml',
         'views/partner_view.xml',
         'wizard/wizard_import_fatturapa_view.xml',
         'wizard/link_to_existing_invoice.xml',
