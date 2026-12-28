@@ -1,0 +1,22 @@
+id,nature,tu_article,tu_comma,tu_letter,reference_text,expiring
+nature_default_n1,N1,29,,,Art. 29 D.Lgs. 10/2026 (ex art. 15 DPR 633/72),False
+nature_default_n2_1,N2.1,17,,,"Art. 2 c. 1, art. 15, artt. 17-20, art. 22 D.Lgs. 10/2026 (ex artt. da 7 a 7-septies DPR 633/72)",False
+nature_default_n2_2,N2.2,,,,,False
+nature_default_n3_1,N3.1,45,1,a,Art. 45 c. 1 lett. a) D.Lgs. 10/2026 (ex art. 8 c. 1 lett. a) DPR 633/72),False
+nature_default_n3_2,N3.2,39,,,Art. 39 D.Lgs. 10/2026 (ex art. 41 DL 331/93),False
+nature_default_n3_3,N3.3,50,,,Art. 50 D.Lgs. 10/2026 (ex art. 71 DPR 633/72),False
+nature_default_n3_4,N3.4,48,,,Art. 48 D.Lgs. 10/2026 (ex art. 8-bis DPR 633/72),False
+nature_default_n3_5,N3.5,45,1,d,Art. 45 c. 1 lett. d) D.Lgs. 10/2026 (ex art. 8 c. 1 lett. c) DPR 633/72),False
+nature_default_n3_6,N3.6,,,,,False
+nature_default_n4,N4,37,,,Art. 37 D.Lgs. 10/2026 (ex art. 10 DPR 633/72),False
+nature_default_n5,N5,143,,,Art. 143 D.Lgs. 10/2026 (ex art. 36 DL 41/95),False
+nature_default_n6_1,N6.1,139,7-8,,Art. 139 c. 7-8 D.Lgs. 10/2026 (ex art. 74 c. 7-8 DPR 633/72),False
+nature_default_n6_2,N6.2,64,5,,Art. 64 c. 5 D.Lgs. 10/2026 (ex art. 17 c. 5 DPR 633/72),False
+nature_default_n6_3,N6.3,64,6,a,Art. 64 c. 6 lett. a) D.Lgs. 10/2026 (ex art. 17 c. 6 lett. a) DPR 633/72),False
+nature_default_n6_4,N6.4,64,6,b,Art. 64 c. 6 lett. b) D.Lgs. 10/2026 (ex art. 17 c. 6 lett. a-bis) DPR 633/72),False
+nature_default_n6_5,N6.5,64,6,e,Art. 64 c. 6 lett. e) D.Lgs. 10/2026 (ex art. 17 c. 6 lett. b) DPR 633/72),True
+nature_default_n6_6,N6.6,64,6,f,Art. 64 c. 6 lett. f) D.Lgs. 10/2026 (ex art. 17 c. 6 lett. c) DPR 633/72),True
+nature_default_n6_7,N6.7,64,6,c,Art. 64 c. 6 lett. c) D.Lgs. 10/2026 (ex art. 17 c. 6 lett. a-ter) DPR 633/72),False
+nature_default_n6_8,N6.8,64,6,"g,h,i","Art. 64 c. 6 lett. g), h), i) D.Lgs. 10/2026 (ex art. 17 c. 6 lett. d-bis/ter/quater DPR 633/72)",True
+nature_default_n6_9,N6.9,64,,,Art. 64 D.Lgs. 10/2026 (ex art. 17 DPR 633/72),False
+nature_default_n7,N7,"23, 149-151",,,"Art. 23 e artt. 149-151 D.Lgs. 10/2026 (ex artt. 7-octies, 74-quinquies/sexies DPR 633/72)",False

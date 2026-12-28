@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <menuitem id="menu_l10n_it_tu" name="TU IVA" parent="account.menu_finance_configuration" sequence="90" groups="account.group_account_manager"/>
+
+        <record id="view_l10n_it_tu_concordance_tree" model="ir.ui.view">
+            <field name="name">l10n_it_tu.concordance.tree</field>
+            <field name="model">l10n_it_tu.concordance</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="TU IVA concordance">
+                    <field name="old_norm_label"/>
+                    <field name="old_article"/>
+                    <field name="old_comma"/>
+                    <field name="old_letter"/>
+                    <field name="outcome"/>
+                    <field name="reference_text"/>
+                    <field name="check_kind"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_l10n_it_tu_concordance_form" model="ir.ui.view">
+            <field name="name">l10n_it_tu.concordance.form</field>
+            <field name="model">l10n_it_tu.concordance</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="TU IVA concordance">
+                    <group col="4" colspan="4" string="Until the switch">
+                        <field name="old_norm_label"/>
+                        <field name="old_article"/>
+                        <field name="old_comma"/>
+                        <field name="old_letter"/>
+                        <field name="expected_natures"/>
+                        <field name="outcome"/>
+                    </group>
+                    <group col="4" colspan="4" string="From the switch">
+                        <field name="tu_source"/>
+                        <field name="tu_article"/>
+                        <field name="tu_comma"/>
+                        <field name="tu_letter"/>
+                        <field name="reference_text" colspan="4"/>
+                        <field name="check_kind"/>
+                    </group>
+                    <separator string="Note" colspan="4"/>
+                    <field name="note" colspan="4" nolabel="1"/>
+                </form>
+            </field>
+        </record>
+        <record id="view_l10n_it_tu_concordance_search" model="ir.ui.view">
+            <field name="name">l10n_it_tu.concordance.search</field>
+            <field name="model">l10n_it_tu.concordance</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search string="TU IVA concordance">
+                    <filter string="To check" icon="terp-dialog-close" domain="[('check_kind', '!=', 'TESTO')]"/>
+                    <filter string="Expiring on 31/12/2026" icon="terp-stock_symbol-selection" domain="[('outcome', '=', 'IN_SCADENZA_31_12_2026')]"/>
+                    <separator orientation="vertical"/>
+                    <field name="old_norm_label"/>
+                    <field name="old_article"/>
+                    <field name="tu_article"/>
+                    <field name="reference_text"/>
+                    <field name="outcome"/>
+                </search>
+            </field>
+        </record>
+        <record id="action_l10n_it_tu_concordance" model="ir.actions.act_window">
+            <field name="name">TU IVA concordance</field>
+            <field name="res_model">l10n_it_tu.concordance</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_l10n_it_tu_concordance" parent="menu_l10n_it_tu" action="action_l10n_it_tu_concordance" sequence="20"/>
+
+        <record id="view_l10n_it_tu_nature_default_tree" model="ir.ui.view">
+            <field name="name">l10n_it_tu.nature.default.tree</field>
+            <field name="model">l10n_it_tu.nature.default</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <tree string="Default reference per nature">
+                    <field name="nature"/>
+                    <field name="reference_text"/>
+                    <field name="expiring"/>
+                </tree>
+            </field>
+        </record>
+        <record id="action_l10n_it_tu_nature_default" model="ir.actions.act_window">
+            <field name="name">Default reference per nature</field>
+            <field name="res_model">l10n_it_tu.nature.default</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_l10n_it_tu_nature_default" name="References per nature" parent="menu_l10n_it_tu" action="action_l10n_it_tu_nature_default" sequence="30"/>
+    </data>
+</openerp>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_it_tu_concordance_user,l10n_it_tu.concordance user,model_l10n_it_tu_concordance,base.group_user,1,0,0,0
+access_l10n_it_tu_nature_default_user,l10n_it_tu.nature.default user,model_l10n_it_tu_nature_default,base.group_user,1,0,0,0
+access_l10n_it_tu_tax_reference_user,l10n_it_tu.tax.reference user,model_l10n_it_tu_tax_reference,base.group_user,1,0,0,0
+access_l10n_it_tu_tax_reference_manager,l10n_it_tu.tax.reference manager,model_l10n_it_tu_tax_reference,account.group_account_manager,1,1,1,1
+access_l10n_it_tu_invoice_text_user,l10n_it_tu.invoice.text user,model_l10n_it_tu_invoice_text,base.group_user,1,0,0,0

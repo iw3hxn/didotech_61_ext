@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_tax_form_l10n_it_tu" model="ir.ui.view">
+            <field name="name">account.tax.form.l10n_it_tu</field>
+            <field name="model">account.tax</field>
+            <field name="inherit_id" ref="account.view_tax_form"/>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="TU IVA">
+                        <field name="l10n_it_tu_converted"/>
+                        <field name="l10n_it_tu_concordance_id" attrs="{'invisible': [('l10n_it_tu_converted', '=', False)]}"/>
+                        <field name="l10n_it_tu_name_before" colspan="4" attrs="{'invisible': [('l10n_it_tu_converted', '=', False)], 'required': [('l10n_it_tu_converted', '=', True)]}"/>
+                        <field name="l10n_it_tu_name_after" colspan="4" attrs="{'invisible': [('l10n_it_tu_converted', '=', False)], 'required': [('l10n_it_tu_converted', '=', True)]}"/>
+                        <field name="l10n_it_tu_reference_ids" colspan="4" nolabel="1" attrs="{'invisible': [('l10n_it_tu_converted', '=', False)]}">
+                            <tree string="Law references" editable="bottom">
+                                <field name="follows_switch" on_change="onchange_follows_switch(follows_switch)"/>
+                                <field name="date_from" attrs="{'readonly': [('follows_switch', '=', True)]}"/>
+                                <field name="reference"/>
+                                <field name="origin"/>
+                            </tree>
+                            <form string="Law reference">
+                                <field name="follows_switch"/>
+                                <field name="date_from" attrs="{'readonly': [('follows_switch', '=', True)]}"/>
+                                <field name="reference" colspan="4"/>
+                                <field name="origin"/>
+                                <field name="concordance_id"/>
+                            </form>
+                        </field>
+                        <field name="l10n_it_tu_log" colspan="4" attrs="{'invisible': [('l10n_it_tu_converted', '=', False)]}"/>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+
+        <record id="view_tax_form_l10n_it_tu_ade" model="ir.ui.view">
+            <field name="name">account.tax.form.l10n_it_tu.ade</field>
+            <field name="model">account.tax</field>
+            <field name="inherit_id" ref="l10n_it_ade.view_tax_form"/>
+            <field name="arch" type="xml">
+                <field name="law_reference" position="attributes">
+                    <attribute name="attrs">{'readonly': [('l10n_it_tu_converted', '=', True)], 'required': [('non_taxable_nature', '!=', False), ('type_tax_use', '!=', 'purchase'), ('l10n_it_tu_converted', '=', False)], 'invisible': ['|', ('non_taxable_nature', '=', False), ('type_tax_use', '=', 'purchase')]}</attribute>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_tax_code_form_l10n_it_tu" model="ir.ui.view">
+            <field name="name">account.tax.code.form.l10n_it_tu</field>
+            <field name="model">account.tax.code</field>
+            <field name="inherit_id" ref="account.view_tax_code_form"/>
+            <field name="arch" type="xml">
+                <field name="info" position="after">
+                    <field name="l10n_it_tu_converted" invisible="1"/>
+                    <group colspan="4" col="2" string="TU IVA" attrs="{'invisible': [('l10n_it_tu_converted', '=', False)]}">
+                        <field name="l10n_it_tu_name_before" attrs="{'required': [('l10n_it_tu_converted', '=', True)]}"/>
+                        <field name="l10n_it_tu_name_after" attrs="{'required': [('l10n_it_tu_converted', '=', True)]}"/>
+                    </group>
+                </field>
+            </field>
+        </record>
+    </data>
+</openerp>

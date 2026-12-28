@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_company_form_l10n_it_tu" model="ir.ui.view">
+            <field name="name">res.company.form.l10n_it_tu</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                    <page string="TU IVA">
+                        <field name="l10n_it_tu_switch_date"/>
+                        <field name="l10n_it_tu_check_until"/>
+                        <field name="l10n_it_tu_refund_policy" colspan="4"/>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+    </data>
+</openerp>

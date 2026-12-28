@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_l10n_it_tu_convert_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_it_tu.convert.wizard.form</field>
+            <field name="model">l10n_it_tu.convert.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Convert taxes to TU IVA">
+                    <label colspan="4" align="0.0" string="The ticked lines get a second text, used from the switch date. The documents dated before it do not change."/>
+                    <field name="company_id" readonly="1" widget="selection"/>
+                    <field name="switch_date"/>
+                    <group colspan="4" col="4" attrs="{'invisible': [('export_filename', '=', False)]}">
+                        <field name="export_filename" invisible="1"/>
+                        <field name="export_file" filename="export_filename"/>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Taxes">
+                            <field name="tax_line_ids" colspan="4" nolabel="1" height="380" width="1100">
+                                <tree string="Taxes" editable="bottom" colors="grey:selectable==False;darkred:warning and to_convert==False">
+                                    <field name="selectable" invisible="1"/>
+                                    <field name="to_convert" attrs="{'readonly': [('selectable', '=', False)]}"/>
+                                    <field name="current_name"/>
+                                    <field name="nature"/>
+                                    <field name="current_reference"/>
+                                    <field name="proposed_name"/>
+                                    <field name="proposed_reference"/>
+                                    <field name="outcome"/>
+                                    <field name="warning"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Tax codes">
+                            <field name="code_line_ids" colspan="4" nolabel="1" height="380" width="1100">
+                                <tree string="Tax codes" editable="bottom" colors="grey:selectable==False;darkred:warning and to_convert==False">
+                                    <field name="selectable" invisible="1"/>
+                                    <field name="to_convert"/>
+                                    <field name="code"/>
+                                    <field name="current_name"/>
+                                    <field name="proposed_name"/>
+                                    <field name="outcome"/>
+                                    <field name="warning"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <separator colspan="4"/>
+                    <group colspan="4" col="3">
+                        <button special="cancel" string="Cancel" icon="gtk-cancel"/>
+                        <button name="action_export_warnings" string="Export the warnings" type="object" icon="gtk-save"/>
+                        <button name="action_convert" string="Convert the ticked lines" type="object" icon="gtk-ok"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_l10n_it_tu_convert" model="ir.actions.server">
+            <field name="name">Convert taxes to TU IVA</field>
+            <field name="model_id" ref="model_l10n_it_tu_convert_wizard"/>
+            <field name="state">code</field>
+            <field name="code">action = self.action_open(cr, uid, context=context)</field>
+        </record>
+        <menuitem id="menu_l10n_it_tu_convert" name="Convert taxes" type="server" parent="menu_l10n_it_tu" action="action_l10n_it_tu_convert" sequence="10"/>
+    </data>
+</openerp>

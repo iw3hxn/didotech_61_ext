@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="invoice_form_l10n_it_tu" model="ir.ui.view">
+            <field name="name">account.invoice.l10n_it_tu.customer</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/notebook" position="inside">
+                    <page string="TU IVA">
+                        <group col="4" colspan="4">
+                            <field name="l10n_it_tu_origin_id" colspan="4" attrs="{'invisible': [('type', '!=', 'out_refund')]}" domain="[('type', '=', 'out_invoice'), ('partner_id', '=', partner_id), ('state', 'in', ('open', 'paid'))]"/>
+                            <field name="l10n_it_tu_effected_before"/>
+                            <field name="l10n_it_tu_effective_date" attrs="{'invisible': [('l10n_it_tu_effected_before', '=', False)], 'required': [('l10n_it_tu_effected_before', '=', True)]}"/>
+                            <field name="l10n_it_tu_text_date"/>
+                            <newline/>
+                            <field name="l10n_it_tu_checked_uid"/>
+                            <field name="l10n_it_tu_checked_on"/>
+                        </group>
+                        <field name="l10n_it_tu_text_ids" colspan="4" nolabel="1">
+                            <tree string="Fiscal texts">
+                                <field name="name"/>
+                                <field name="reference"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="invoice_supplier_form_l10n_it_tu" model="ir.ui.view">
+            <field name="name">account.invoice.l10n_it_tu.supplier</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_supplier_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/notebook" position="inside">
+                    <page string="TU IVA">
+                        <group col="4" colspan="4">
+                            <field name="l10n_it_tu_origin_id" colspan="4" attrs="{'invisible': [('type', '!=', 'in_refund')]}" domain="[('type', '=', 'in_invoice'), ('partner_id', '=', partner_id), ('state', 'in', ('open', 'paid'))]"/>
+                            <field name="l10n_it_tu_effected_before"/>
+                            <field name="l10n_it_tu_effective_date" attrs="{'invisible': [('l10n_it_tu_effected_before', '=', False)], 'required': [('l10n_it_tu_effected_before', '=', True)]}"/>
+                            <field name="l10n_it_tu_text_date"/>
+                        </group>
+                        <field name="l10n_it_tu_text_ids" colspan="4" nolabel="1">
+                            <tree string="Fiscal texts">
+                                <field name="name"/>
+                                <field name="reference"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- why: this button confirms with the workflow signal, without the check window of the form -->
+        <record id="invoice_tree_l10n_it_tu" model="ir.ui.view">
+            <field name="name">account.invoice.l10n_it_tu.tree</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_tree"/>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <button name="invoice_open" position="attributes">
+                    <attribute name="name">tu_list_approve</attribute>
+                    <attribute name="type">object</attribute>
+                </button>
+            </field>
+        </record>
+    </data>
+</openerp>

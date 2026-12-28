@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="1">
+        <record id="tax_reference_company_rule" model="ir.rule">
+            <field name="name">TU IVA tax reference multi-company</field>
+            <field name="model_id" ref="model_l10n_it_tu_tax_reference"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'child_of', [user.company_id.id])]</field>
+        </record>
+        <record id="invoice_text_company_rule" model="ir.rule">
+            <field name="name">TU IVA invoice text multi-company</field>
+            <field name="model_id" ref="model_l10n_it_tu_invoice_text"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'child_of', [user.company_id.id])]</field>
+        </record>
+    </data>
+</openerp>

@@ -1,0 +1,1081 @@
+# Translation of OpenERP Server.
+# This file contains the translation of the following modules:
+#	* l10n_it_tu_iva
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenERP Server 6.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 22:27+0000\n"
+"PO-Revision-Date: 2026-12-28 22:27+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,wizard_id:0
+#: selection:l10n_it_tu.tax.reference,origin:0
+msgid "Conversion"
+msgstr "Conversione"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_concordance
+msgid "TU IVA concordance row"
+msgstr "Riga di concordanza TU IVA"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,old_letter:0
+msgid "Old letter or number"
+msgstr "Lettera o numero vecchio"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:174
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:178
+#: code:addons/l10n_it_tu_iva/models/account_tax.py:92
+#: code:addons/l10n_it_tu_iva/models/res_company.py:53
+#: code:addons/l10n_it_tu_iva/models/tax_reference.py:53
+#: code:addons/l10n_it_tu_iva/models/tax_reference.py:68
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:434
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:437
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:440
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:515
+#, python-format
+msgid "Error"
+msgstr "Errore"
+
+#. module: l10n_it_tu_iva
+#: help:l10n_it_tu.nature.default,reference_text:0
+msgid "Text proposed for references without a norm, at most 100 characters."
+msgstr "Testo proposto per i riferimenti senza norma, al massimo 100 caratteri."
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,tax_id:0
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:564
+#: field:l10n_it_tu.convert.line,tax_id:0
+msgid "Tax record"
+msgstr "Imposta (record)"
+
+#. module: l10n_it_tu_iva
+#: constraint:account.invoice:0
+msgid "For an operation made before the switch write its effective date, earlier than the switch date of the company."
+msgstr "Per un'operazione effettuata prima del passaggio scrivi la data di effettuazione, precedente alla data di passaggio dell'azienda."
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.invoice.text,name:0
+msgid "Tax name"
+msgstr "Nome imposta"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,invoice_id:0
+#: field:l10n_it_tu.invoice.text,invoice_id:0
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.check.wizard:0
+msgid "These are the law references that go in the XML. Check them: once the document is confirmed they are fixed."
+msgstr "Questi sono i riferimenti normativi che vanno nell'XML. Controllali: quando il documento è confermato restano fissati."
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:283
+#, python-format
+msgid "already on the TU: no conversion"
+msgstr "già sul TU: nessuna conversione"
+
+#. module: l10n_it_tu_iva
+#: selection:res.company,l10n_it_tu_refund_policy:0
+msgid "TU texts"
+msgstr "Testi TU"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.wizard,company_id:0
+#: field:l10n_it_tu.invoice.text,company_id:0
+#: field:l10n_it_tu.tax.reference,company_id:0
+msgid "Company"
+msgstr "Azienda"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:288
+#, python-format
+msgid "inconsistent nature (expected %s)"
+msgstr "natura incoerente (attesa %s)"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Renumbered"
+msgstr "Rinumerato"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:549
+#: field:l10n_it_tu.check.wizard.line,reason:0
+#, python-format
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.convert.wizard:0
+msgid "Export the warnings"
+msgstr "Esporta le segnalazioni"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "New in the TU"
+msgstr "Nuovo nel TU"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:185
+#, python-format
+msgid "Operation made on %s"
+msgstr "Operazione effettuata il %s"
+
+#. module: l10n_it_tu_iva
+#: field:account.tax,l10n_it_tu_log:0
+#: field:account.tax.code,l10n_it_tu_log:0
+msgid "Conversion log"
+msgstr "Registro della conversione"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_convert_line
+msgid "Preview line of the TU IVA conversion"
+msgstr "Riga di anteprima della conversione al TU IVA"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,reference:0
+msgid "Reference in the XML"
+msgstr "Riferimento nell'XML"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.wizard,export_filename:0
+msgid "File name"
+msgstr "Nome file"
+
+#. module: l10n_it_tu_iva
+#: sql_constraint:l10n_it_tu.nature.default:0
+msgid "Nature must be unique."
+msgstr "La natura deve essere univoca."
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,tu_source:0
+msgid "TU source"
+msgstr "Fonte TU"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.convert.wizard:0
+#: field:l10n_it_tu.convert.wizard,tax_line_ids:0
+msgid "Taxes"
+msgstr "Imposte"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,code:0
+msgid "Code"
+msgstr "Codice"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:294
+#, python-format
+msgid "another record would get the same name: change one of the two"
+msgstr "un altro record avrebbe lo stesso nome: cambia uno dei due"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:174
+#, python-format
+msgid "The fiscal texts fixed at confirmation cannot be edited by hand"
+msgstr "I testi fiscali fissati alla conferma non si modificano a mano"
+
+#. module: l10n_it_tu_iva
+#: constraint:l10n_it_tu.tax.reference:0
+msgid "The tax already has a law reference valid from the same date."
+msgstr "L'imposta ha già un riferimento normativo valido dalla stessa data."
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Not VAT"
+msgstr "Non IVA"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:552
+#, python-format
+msgid "Not selected"
+msgstr "Non selezionata"
+
+#. module: l10n_it_tu_iva
+#: help:l10n_it_tu.tax.reference,date_from:0
+msgid "Empty means valid since always. With «Follows the switch date» it is the switch date of the company."
+msgstr "Vuoto vuol dire valido da sempre. Con «Segue la data di passaggio» è la data di passaggio dell'azienda."
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.tax.reference,origin:0
+msgid "Origin"
+msgstr "Origine"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Text not recognised"
+msgstr "Testo non riconosciuto"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard,other_count:0
+msgid "Documents without references to check"
+msgstr "Documenti senza riferimenti da controllare"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.concordance:0
+msgid "Until the switch"
+msgstr "Fino al passaggio"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,tu_comma:0
+#: field:l10n_it_tu.nature.default,tu_comma:0
+msgid "TU paragraph"
+msgstr "Comma TU"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:549
+#: model:ir.model,name:l10n_it_tu_iva.model_account_tax
+#: field:l10n_it_tu.check.wizard.line,tax_name:0
+#: field:l10n_it_tu.invoice.text,tax_id:0
+#: field:l10n_it_tu.tax.reference,tax_id:0
+#, python-format
+msgid "Tax"
+msgstr "Imposta"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,proposed_reference:0
+msgid "Reference from the switch"
+msgstr "Riferimento dal passaggio"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Renumbered, paragraph or letter changed"
+msgstr "Rinumerato, comma o lettera cambiati"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.concordance:0
+#: field:l10n_it_tu.convert.line,warning:0
+msgid "To check"
+msgstr "Da controllare"
+
+#. module: l10n_it_tu_iva
+#: view:account.tax:0
+#: field:l10n_it_tu.invoice.text,reference:0
+#: field:l10n_it_tu.tax.reference,reference:0
+msgid "Law reference"
+msgstr "Riferimento normativo"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,wizard_id:0
+msgid "Check"
+msgstr "Verifica"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:282
+#, python-format
+msgid "text not recognised: empty reference"
+msgstr "testo non riconosciuto: riferimento vuoto"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard,invoice_ids:0
+msgid "Documents"
+msgstr "Documenti"
+
+#. module: l10n_it_tu_iva
+#: field:account.invoice,l10n_it_tu_effected_before:0
+msgid "Operation made before the TU switch"
+msgstr "Operazione effettuata prima del passaggio"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:274
+#, python-format
+msgid "repealed without successor"
+msgstr "abrogato senza successore"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,tu_article:0
+#: field:l10n_it_tu.nature.default,tu_article:0
+msgid "TU article"
+msgstr "Articolo TU"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.wizard,switch_date:0
+#: field:res.company,l10n_it_tu_switch_date:0
+msgid "TU IVA switch date"
+msgstr "Data di passaggio al TU IVA"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:178
+#, python-format
+msgid "The operation made before the switch cannot be changed on a confirmed document"
+msgstr "L'operazione effettuata prima del passaggio non si cambia su un documento confermato"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.nature.default,expiring:0
+msgid "Expiring"
+msgstr "In scadenza"
+
+#. module: l10n_it_tu_iva
+#: field:account.invoice,l10n_it_tu_checked_uid:0
+msgid "References checked by"
+msgstr "Riferimenti controllati da"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:290
+#, python-format
+msgid "update the TU row: the concordance text changed"
+msgstr "aggiorna la riga TU: il testo della concordanza è cambiato"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:449
+#, python-format
+msgid "Converted taxes"
+msgstr "Imposte convertite"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.check.wizard.line,reason:0
+msgid "Law reference present"
+msgstr "Riferimento normativo presente"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:190
+#, python-format
+msgid "TU texts, the original document is dated %s"
+msgstr "Testi TU, il documento d'origine è del %s"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:437
+#, python-format
+msgid "The tax \"%s\" has no TU reference: write it or untick the line"
+msgstr "L'imposta \"%s\" non ha un riferimento TU: scrivilo o togli la spunta"
+
+#. module: l10n_it_tu_iva
+#: field:account.tax,l10n_it_tu_converted:0
+#: field:account.tax.code,l10n_it_tu_converted:0
+msgid "Converted to TU IVA"
+msgstr "Convertita al TU IVA"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,current_reference:0
+msgid "Reference today"
+msgstr "Riferimento di oggi"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:281
+#, python-format
+msgid "text not recognised"
+msgstr "testo non riconosciuto"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_check_wizard_line
+msgid "TU IVA references check line"
+msgstr "Riga di verifica riferimenti TU IVA"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:515
+#, python-format
+msgid "The name \"%(name)s\" would be shared by: %(records)s. Change one of the proposed names"
+msgstr "Il nome \"%(name)s\" sarebbe lo stesso per: %(records)s. Cambia uno dei nomi proposti"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_nature_default
+msgid "TU IVA default reference per nature"
+msgstr "Riferimento predefinito TU IVA per natura"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.check.wizard.line,reason:0
+msgid "2026 texts kept"
+msgstr "Testi 2026 mantenuti"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,selectable:0
+msgid "Convertible"
+msgstr "Convertibile"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.tax.reference,follows_switch:0
+msgid "Follows the switch date"
+msgstr "Segue la data di passaggio"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:493
+#, python-format
+msgid "; reference «%(before)s» → «%(after)s»"
+msgstr "; riferimento «%(before)s» → «%(after)s»"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,names_json:0
+msgid "Proposals in the other languages"
+msgstr "Proposte nelle altre lingue"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,check_kind:0
+msgid "Text of the law"
+msgstr "Testo di legge"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.check.wizard.line,reason:0
+msgid "Credit note across the switch"
+msgstr "Nota di credito a cavallo"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.check.wizard:0
+msgid "References checked: confirm"
+msgstr "Riferimenti controllati: conferma"
+
+#. module: l10n_it_tu_iva
+#: field:account.invoice,l10n_it_tu_text_date:0
+msgid "Fiscal texts date"
+msgstr "Data dei testi fiscali"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.tax.reference,date_from:0
+msgid "Valid from"
+msgstr "Valido dal"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.tax.reference,origin:0
+msgid "Manual"
+msgstr "Manuale"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,old_article:0
+msgid "Old article"
+msgstr "Articolo vecchio"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_invoice_text
+msgid "TU IVA texts fixed on a confirmed document"
+msgstr "Testi TU IVA fissati su un documento confermato"
+
+#. module: l10n_it_tu_iva
+#: help:account.invoice,l10n_it_tu_effected_before:0
+msgid "The document is dated from the switch but the operation was made before: it keeps the 2026 articles."
+msgstr "Il documento ha data dal passaggio in poi, ma l'operazione è stata effettuata prima: mantiene gli articoli del 2026."
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_invoice.py:189
+#, python-format
+msgid "Texts of the original document, dated %s"
+msgstr "Testi del documento d'origine, del %s"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,check_kind:0
+msgid "Question for the accountant"
+msgstr "Domanda al commercialista"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,check_kind:0
+msgid "Verification"
+msgstr "Verifica"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:272
+#, python-format
+msgid "expiring: to decide after the 2027 budget law"
+msgstr "in scadenza: decisione dopo la legge di bilancio 2027"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.check.wizard.line,reason:0
+msgid "Reference expiring on 31/12/2026: check the extension before confirming"
+msgstr "Riferimento in scadenza al 31/12/2026: controlla la proroga prima di confermare"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:279
+#, python-format
+msgid "text read in part: to check"
+msgstr "testo letto in parte: controllare"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:278
+#, python-format
+msgid "the text does not decide: question for the accountant"
+msgstr "il testo non decide: domanda al commercialista"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.check.wizard:0
+msgid "Back"
+msgstr "Indietro"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Not taken over by the TU"
+msgstr "Non ripreso dal TU"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.concordance:0
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Expiring on 31/12/2026"
+msgstr "In scadenza al 31/12/2026"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard,is_bulk:0
+msgid "Several documents"
+msgstr "Più documenti"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:276
+#, python-format
+msgid "reference already wrong today"
+msgstr "riferimento sbagliato già oggi"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.check.wizard.line,reason:0
+msgid "Old reference without a TU row"
+msgstr "Riferimento vecchio senza riga TU"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:286
+#, python-format
+msgid "matched at paragraph level: to check"
+msgstr "abbinato a livello di comma: controllare"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,detail:0
+msgid "Detail"
+msgstr "Dettaglio"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:295
+#, python-format
+msgid "the concordance text changed but confirmed documents use it: add a row with the date from which the new text applies"
+msgstr "il testo della concordanza è cambiato, ma documenti confermati lo usano: aggiungi una riga con la data da cui vale il testo nuovo"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.concordance:0
+#: field:l10n_it_tu.concordance,note:0
+msgid "Note"
+msgstr "Nota"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:275
+#, python-format
+msgid "not taken over by the TU"
+msgstr "non ripreso dal TU"
+
+#. module: l10n_it_tu_iva
+#: model:ir.actions.act_window,name:l10n_it_tu_iva.action_l10n_it_tu_concordance
+#: model:ir.ui.menu,name:l10n_it_tu_iva.menu_l10n_it_tu_concordance
+#: view:l10n_it_tu.concordance:0
+msgid "TU IVA concordance"
+msgstr "Concordanza TU IVA"
+
+#. module: l10n_it_tu_iva
+#: model:ir.ui.menu,name:l10n_it_tu_iva.menu_l10n_it_tu_nature_default
+msgid "References per nature"
+msgstr "Riferimenti per natura"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.convert.wizard:0
+#: field:l10n_it_tu.convert.wizard,code_line_ids:0
+msgid "Tax codes"
+msgstr "Conti imposte"
+
+#. module: l10n_it_tu_iva
+#: field:account.invoice,l10n_it_tu_checked_on:0
+msgid "References checked on"
+msgstr "Riferimenti controllati il"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.convert.wizard:0
+msgid "The ticked lines get a second text, used from the switch date. The documents dated before it do not change."
+msgstr "Le righe spuntate ricevono un secondo testo, usato dalla data di passaggio. I documenti con data precedente non cambiano."
+
+#. module: l10n_it_tu_iva
+#: selection:res.company,l10n_it_tu_refund_policy:0
+msgid "Same texts as the original document"
+msgstr "Stessi testi del documento d'origine"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Repealed without successor"
+msgstr "Abrogato senza successore"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:549
+#: field:l10n_it_tu.convert.line,nature:0
+#: field:l10n_it_tu.nature.default,nature:0
+#, python-format
+msgid "Nature"
+msgstr "Natura"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,check_kind:0
+msgid "Text read in part"
+msgstr "Testo letto in parte"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,expected_natures:0
+msgid "Expected natures"
+msgstr "Nature attese"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/tax_reference.py:53
+#, python-format
+msgid "The law reference cannot exceed 100 characters (now %s)"
+msgstr "Il riferimento normativo non può superare 100 caratteri (ora %s)"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:451
+#, python-format
+msgid "Converted tax codes"
+msgstr "Conti imposte convertiti"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_tax.py:93
+#, python-format
+msgid "The law reference of the converted tax \"%s\" follows its dated references: change them in the page «TU IVA» of the tax"
+msgstr "Il riferimento normativo dell'imposta convertita \"%s\" segue i suoi riferimenti datati: cambiali nella pagina «TU IVA» dell'imposta"
+
+#. module: l10n_it_tu_iva
+#: help:res.company,l10n_it_tu_check_until:0
+msgid "Until this date the user checks the law references before confirming a customer document. Empty: no check."
+msgstr "Fino a questa data l'utente controlla i riferimenti normativi prima di confermare un documento cliente. Vuoto: nessun controllo."
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/check.py:45
+#: view:l10n_it_tu.check.wizard:0
+#, python-format
+msgid "TU references check"
+msgstr "Verifica riferimenti TU"
+
+#. module: l10n_it_tu_iva
+#: field:account.tax,l10n_it_tu_name_before:0
+#: field:account.tax.code,l10n_it_tu_name_before:0
+msgid "Name until the switch"
+msgstr "Nome fino al passaggio"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/res_company.py:54
+#, python-format
+msgid "There are %(count)s confirmed documents that already used the TU texts from %(first)s: the switch date cannot be later than %(first)s"
+msgstr "Ci sono %(count)s documenti confermati che usano già i testi TU dal %(first)s: la data di passaggio non può essere successiva al %(first)s"
+
+#. module: l10n_it_tu_iva
+#: help:l10n_it_tu.concordance,expected_natures:0
+msgid "Natures coherent with the norm, comma separated."
+msgstr "Nature coerenti con la norma, separate da virgola."
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:486
+#, python-format
+msgid "Converted on %(date)s by %(user)s: «%(before)s» → «%(after)s»"
+msgstr "Convertita il %(date)s da %(user)s: «%(before)s» → «%(after)s»"
+
+#. module: l10n_it_tu_iva
+#: view:account.invoice:0
+#: field:account.invoice,l10n_it_tu_text_ids:0
+msgid "Fiscal texts"
+msgstr "Testi fiscali"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,active:0
+msgid "Active"
+msgstr "Attivo"
+
+#. module: l10n_it_tu_iva
+#: model:ir.actions.act_window,name:l10n_it_tu_iva.action_l10n_it_tu_nature_default
+#: view:l10n_it_tu.nature.default:0
+msgid "Default reference per nature"
+msgstr "Riferimento predefinito per natura"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,old_norm_label:0
+msgid "Old norm"
+msgstr "Norma vecchia"
+
+#. module: l10n_it_tu_iva
+#: view:account.tax:0
+#: field:account.tax,l10n_it_tu_reference_ids:0
+msgid "Law references"
+msgstr "Riferimenti normativi"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.convert.wizard:0
+msgid "Convert the ticked lines"
+msgstr "Converti le righe spuntate"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:549
+#: field:l10n_it_tu.concordance,outcome:0
+#: field:l10n_it_tu.convert.line,outcome:0
+#, python-format
+msgid "Outcome"
+msgstr "Esito"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.tax.reference,origin:0
+msgid "Original"
+msgstr "Originale"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:259
+#: model:ir.actions.server,name:l10n_it_tu_iva.action_l10n_it_tu_convert
+#: view:l10n_it_tu.convert.wizard:0
+#, python-format
+msgid "Convert taxes to TU IVA"
+msgstr "Converti imposte al TU IVA"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:280
+#, python-format
+msgid "to be confirmed: text proposed from the nature"
+msgstr "da confermare: testo proposto dalla natura"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Multiple reference"
+msgstr "Riferimento multiplo"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Unchanged"
+msgstr "Invariato"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.tax.reference,concordance_text:0
+msgid "Text of the concordance when converted"
+msgstr "Testo della concordanza alla conversione"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Already repealed or expired"
+msgstr "Già abrogato o esaurito"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.check.wizard:0
+#: field:l10n_it_tu.check.wizard,line_ids:0
+msgid "References"
+msgstr "Riferimenti"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:293
+#, python-format
+msgid "purchase tax without a reference: only the name changes"
+msgstr "imposta di acquisto senza riferimento: cambia solo il nome"
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.convert.wizard:0
+msgid "Cancel"
+msgstr "Annulla"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.concordance,outcome:0
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Wrong reference"
+msgstr "Riferimento errato"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,reference_text:0
+#: field:l10n_it_tu.nature.default,reference_text:0
+msgid "TU reference text"
+msgstr "Testo del riferimento TU"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:277
+#, python-format
+msgid "unchanged: no TU row to add"
+msgstr "invariato: nessuna riga TU da aggiungere"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_convert_wizard
+msgid "Convert taxes to the TU IVA"
+msgstr "Converti imposte al TU IVA"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:285
+#, python-format
+msgid "multiple reference: the verified text of a part is missing"
+msgstr "riferimento multiplo: manca il testo verificato di una parte"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_check_wizard
+msgid "TU IVA references check before confirming"
+msgstr "Verifica riferimenti TU IVA prima della conferma"
+
+#. module: l10n_it_tu_iva
+#: field:account.tax,l10n_it_tu_concordance_id:0
+#: field:l10n_it_tu.convert.line,concordance_id:0
+#: field:l10n_it_tu.tax.reference,concordance_id:0
+msgid "Concordance row"
+msgstr "Riga di concordanza"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:440
+#, python-format
+msgid "The name \"%s\" cites a norm: write the name from the switch or untick the line"
+msgstr "Il nome \"%s\" cita una norma: scrivi il nome dal passaggio o togli la spunta"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Already on the TU"
+msgstr "Già sul TU"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/tax_reference.py:68
+#, python-format
+msgid "The reference was already used by %s confirmed documents: add a row with a new date"
+msgstr "Il riferimento è già usato da %s documenti confermati: aggiungi una riga con una data nuova"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:284
+#, python-format
+msgid "archived tax: converted like the others"
+msgstr "imposta archiviata: si converte come le altre"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:287
+#, python-format
+msgid "matched at article level: to check"
+msgstr "abbinato a livello di articolo: controllare"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,old_comma:0
+msgid "Old paragraph"
+msgstr "Comma vecchio"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Proposed from the nature"
+msgstr "Proposta dalla natura"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,tu_letter:0
+#: field:l10n_it_tu.nature.default,tu_letter:0
+msgid "TU letter"
+msgstr "Lettera TU"
+
+#. module: l10n_it_tu_iva
+#: field:res.company,l10n_it_tu_refund_policy:0
+msgid "Credit notes on earlier documents"
+msgstr "Note di credito su documenti precedenti"
+
+#. module: l10n_it_tu_iva
+#: constraint:l10n_it_tu.tax.reference:0
+msgid "Write the law reference."
+msgstr "Scrivi il riferimento normativo."
+
+#. module: l10n_it_tu_iva
+#: view:l10n_it_tu.concordance:0
+msgid "From the switch"
+msgstr "Dal passaggio"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:434
+#, python-format
+msgid "Tick at least one line"
+msgstr "Spunta almeno una riga"
+
+#. module: l10n_it_tu_iva
+#: field:account.invoice,l10n_it_tu_origin_id:0
+msgid "Credited document"
+msgstr "Documento stornato"
+
+#. module: l10n_it_tu_iva
+#: constraint:res.company:0
+msgid "The end of the check must be on or after the switch date."
+msgstr "La fine della verifica non può precedere la data di passaggio."
+
+#. module: l10n_it_tu_iva
+#: model:ir.ui.menu,name:l10n_it_tu_iva.menu_l10n_it_tu_convert
+msgid "Convert taxes"
+msgstr "Converti imposte"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:560
+#: field:l10n_it_tu.convert.line,current_name:0
+msgid "Name today"
+msgstr "Nome di oggi"
+
+#. module: l10n_it_tu_iva
+#: help:account.invoice,l10n_it_tu_origin_id:0
+msgid "The original document of a credit note: when it is dated before the switch the credit note can keep its texts."
+msgstr "Il documento d'origine di una nota di credito: se ha data precedente al passaggio, la nota può mantenerne i testi."
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.wizard,export_file:0
+msgid "Warnings file"
+msgstr "File delle segnalazioni"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,partner_id:0
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,to_convert:0
+msgid "Convert"
+msgstr "Converti"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:549
+#, python-format
+msgid "Today's reference"
+msgstr "Riferimento di oggi"
+
+#. module: l10n_it_tu_iva
+#: selection:l10n_it_tu.convert.line,outcome:0
+msgid "Empty reference"
+msgstr "Riferimento vuoto"
+
+#. module: l10n_it_tu_iva
+#: field:res.company,l10n_it_tu_check_until:0
+msgid "TU references check until"
+msgstr "Verifica riferimenti TU fino al"
+
+#. module: l10n_it_tu_iva
+#: field:account.tax,l10n_it_tu_name_after:0
+#: field:account.tax.code,l10n_it_tu_name_after:0
+#: field:l10n_it_tu.convert.line,proposed_name:0
+msgid "Name from the switch"
+msgstr "Nome dal passaggio"
+
+#. module: l10n_it_tu_iva
+#: field:account.invoice,l10n_it_tu_effective_date:0
+msgid "Effective date"
+msgstr "Data di effettuazione"
+
+#. module: l10n_it_tu_iva
+#: help:l10n_it_tu.concordance,reference_text:0
+msgid "Text of the TU reference row, at most 100 characters."
+msgstr "Testo della riga di riferimento TU, al massimo 100 caratteri."
+
+#. module: l10n_it_tu_iva
+#: view:account.invoice:0
+#: view:account.tax:0
+#: view:account.tax.code:0
+#: model:ir.ui.menu,name:l10n_it_tu_iva.menu_l10n_it_tu
+#: view:res.company:0
+msgid "TU IVA"
+msgstr "TU IVA"
+
+#. module: l10n_it_tu_iva
+#: sql_constraint:l10n_it_tu.invoice.text:0
+msgid "The texts of the tax are already fixed on the document."
+msgstr "I testi dell'imposta sono già fissati sul documento."
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:271
+#, python-format
+msgid "letter changed: to check"
+msgstr "lettera cambiata: controllare"
+
+#. module: l10n_it_tu_iva
+#: help:l10n_it_tu.nature.default,expiring:0
+msgid "The destination norm expires on 31/12/2026."
+msgstr "La norma di destinazione scade il 31/12/2026."
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,sequence:0
+#: field:l10n_it_tu.convert.line,sequence:0
+msgid "Sequence"
+msgstr "Sequenza"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:289
+#, python-format
+msgid "the reference says %(text)s, the nature of the tax is %(nature)s: decide which one is right"
+msgstr "il riferimento dice %(text)s, la natura dell'imposta è %(nature)s: decidi quale delle due è giusta"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.invoice.text,reference_id:0
+msgid "Reference row"
+msgstr "Riga di riferimento"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,date_invoice:0
+msgid "Date"
+msgstr "Data"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:292
+#, python-format
+msgid "the name cites art. %(name)s, the reference art. %(reference)s: check the name"
+msgstr "il nome cita l'art. %(name)s, il riferimento l'art. %(reference)s: controllare il nome"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.convert.line,tax_code_id:0
+msgid "Tax code record"
+msgstr "Conto imposta (record)"
+
+#. module: l10n_it_tu_iva
+#: help:res.company,l10n_it_tu_switch_date:0
+msgid "From this date the documents carry the articles of the D.Lgs. 10/2026. Empty: never."
+msgstr "Da questa data i documenti portano gli articoli del D.Lgs. 10/2026. Vuoto: mai."
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:273
+#, python-format
+msgid "to archive after the 2026 closing"
+msgstr "da archiviare dopo la chiusura del 2026"
+
+#. module: l10n_it_tu_iva
+#: model:ir.model,name:l10n_it_tu_iva.model_l10n_it_tu_tax_reference
+msgid "TU IVA dated law reference of a tax"
+msgstr "Riferimento normativo datato TU IVA di un'imposta"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:549
+#, python-format
+msgid "Proposed reference"
+msgstr "Riferimento proposto"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:291
+#, python-format
+msgid "the name cites a norm and cannot be rewritten automatically: name to write by hand"
+msgstr "il nome cita una norma e non si riscrive da solo: nome da scrivere a mano"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.concordance,old_norm:0
+msgid "Old norm code"
+msgstr "Codice norma vecchia"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard,from_list:0
+msgid "From the button of the list"
+msgstr "Dal pulsante dell'elenco"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/models/account_tax.py:99
+#, python-format
+msgid "The tax is in the fiscal texts of confirmed documents: archive it instead of deleting it"
+msgstr "L'imposta è nei testi fiscali di documenti confermati: archiviala invece di eliminarla"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:283
+#, python-format
+msgid "to be confirmed: reference taken from the norm cited in the name"
+msgstr "da confermare: riferimento preso dalla norma citata nel nome"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:560
+#, python-format
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: l10n_it_tu_iva
+#: code:addons/l10n_it_tu_iva/wizard/convert.py:564
+#, python-format
+msgid "Tax code"
+msgstr "Conto imposte"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,origin:0
+msgid "Source document"
+msgstr "Documento d'origine"
+
+#. module: l10n_it_tu_iva
+#: field:l10n_it_tu.check.wizard.line,amount_total:0
+msgid "Total"
+msgstr "Totale"

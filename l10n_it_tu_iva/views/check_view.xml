@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_l10n_it_tu_check_wizard_form" model="ir.ui.view">
+            <field name="name">l10n_it_tu.check.wizard.form</field>
+            <field name="model">l10n_it_tu.check.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="TU references check">
+                    <label colspan="4" align="0.0" string="These are the law references that go in the XML. Check them: once the document is confirmed they are fixed."/>
+                    <field name="is_bulk" invisible="1"/>
+                    <field name="line_ids" colspan="4" nolabel="1" readonly="1" height="260" width="900">
+                        <tree string="References" colors="darkred:reason in ('expiring','old_reference')">
+                            <field name="partner_id"/>
+                            <field name="origin"/>
+                            <field name="amount_total"/>
+                            <field name="date_invoice"/>
+                            <field name="tax_name"/>
+                            <field name="reference"/>
+                            <field name="reason"/>
+                            <field name="detail"/>
+                        </tree>
+                    </field>
+                    <group colspan="4" col="2" attrs="{'invisible': [('other_count', '=', 0)]}">
+                        <field name="other_count"/>
+                    </group>
+                    <separator colspan="4"/>
+                    <group colspan="4" col="2">
+                        <button special="cancel" string="Back" icon="gtk-cancel"/>
+                        <button name="action_confirm" string="References checked: confirm" type="object" icon="gtk-ok"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+    </data>
+</openerp>
